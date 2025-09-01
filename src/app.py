@@ -1,3 +1,7 @@
+# John Fredy Beltran Cuellar
+# date 08/30/2025
+# goal: coneccting to a SQL database project
+
 import os
 import pandas as pd
 from sqlalchemy import create_engine, text
