@@ -1,33 +1,47 @@
-CREATE TABLE publishers(
-    publisher_id INT NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    PRIMARY KEY(publisher_id)
+-- create.sql
+-- Creates the necessary tables for the "Data Detectives" project (SQLite version)
+
+DROP TABLE IF EXISTS regions;
+DROP TABLE IF EXISTS species;
+DROP TABLE IF EXISTS observations;
+DROP TABLE IF EXISTS climate;
+
+-- Regions table
+CREATE TABLE regions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    country TEXT
 );
 
-CREATE TABLE authors(
-    author_id INT NOT NULL,
-    first_name VARCHAR(100) NOT NULL,
-    middle_name VARCHAR(50) NULL,
-    last_name VARCHAR(100) NULL,
-    PRIMARY KEY(author_id)
+-- Species table
+CREATE TABLE species (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    scientific_name TEXT NOT NULL UNIQUE,
+    common_name TEXT,
+    genus TEXT,
+    family TEXT,
+    order_name TEXT
 );
 
-CREATE TABLE books(
-    book_id INT NOT NULL,
-    title VARCHAR(255) NOT NULL,
-    total_pages INT NULL,
-    rating DECIMAL(4, 2) NULL,
-    isbn VARCHAR(13) NULL,
-    published_date DATE,
-    publisher_id INT NULL,
-    PRIMARY KEY(book_id),
-    CONSTRAINT fk_publisher FOREIGN KEY(publisher_id) REFERENCES publishers(publisher_id)
+-- Observations table
+CREATE TABLE observations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    species_id INTEGER,
+    region_id INTEGER,
+    observer TEXT,
+    observation_date DATE,
+    latitude REAL,
+    longitude REAL,
+    count INTEGER,
+    FOREIGN KEY (species_id) REFERENCES species(id),
+    FOREIGN KEY (region_id) REFERENCES regions(id)
 );
 
-CREATE TABLE book_authors (
-    book_id INT NOT NULL,
-    author_id INT NOT NULL,
-    PRIMARY KEY(book_id, author_id),
-    CONSTRAINT fk_book FOREIGN KEY(book_id) REFERENCES books(book_id) ON DELETE CASCADE,
-    CONSTRAINT fk_author FOREIGN KEY(author_id) REFERENCES authors(author_id) ON DELETE CASCADE
+-- Climate table (generic structure)
+CREATE TABLE climate (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    region_id INTEGER,
+    avg_temperature REAL,
+    precipitation REAL,
+    FOREIGN KEY (region_id) REFERENCES regions(id)
 );
